@@ -2,20 +2,29 @@
 
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\AuthController;
-use App\Http\Controllers\DashboardController; // idagdag si DashboardController
+use App\Http\Controllers\DashboardController; 
+use App\Http\Controllers\BloodInventoryController;
+use App\Http\Controllers\DonorController;
+use App\Http\Controllers\HospitalInventoryController;
+use App\Http\Controllers\AccountController;
+use App\Http\Controllers\RegisterController;
 
 // Homepage
 Route::get('/', function () {
     return view('welcome');
-});
+})->name('home');
 
 // Authentication Routes
 Route::get('/login', [AuthController::class, 'showLoginForm'])->name('login');
 Route::post('/login', [AuthController::class, 'login']);
 Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
 
-Route::get('/register', [AuthController::class, 'showRegistrationForm'])->name('register');
-Route::post('/register', [AuthController::class, 'register']);
+// ✅ Signup (Donor only, RegisterController)
+Route::get('/signup', [RegisterController::class, 'showSignupForm'])->name('signup.form');
+Route::post('/signup', [RegisterController::class, 'signup'])->name('signup.store');
+
+// Blood Inventory
+Route::get('/blood-inventory', [BloodInventoryController::class, 'index'])->name('inventory');
 
 // Protected Routes (require login)
 Route::middleware(['auth'])->group(function () {
@@ -24,5 +33,16 @@ Route::middleware(['auth'])->group(function () {
 
     // Healthcare worker dashboard
     Route::get('/healthcare/dashboard', [DashboardController::class, 'healthcare'])->name('healthcare.dashboard');
+
+    // Account Settings
+    Route::get('/account/settings', [AccountController::class, 'edit'])->name('account.settings');
+    Route::post('/account/update', [AccountController::class, 'update'])->name('account.update');
+    Route::post('/account/password', [AccountController::class, 'updatePassword'])->name('account.password');
 });
-    
+
+// Donor Routes
+Route::get('/donors', [DonorController::class, 'index'])->name('donors.index');
+
+// Hospitals
+Route::get('/hospitals', [HospitalInventoryController::class, 'index'])->name('hospitals.index');
+Route::get('/find-center', [HospitalInventoryController::class, 'centers'])->name('hospitals.centers');

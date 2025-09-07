@@ -47,7 +47,7 @@
 
         <!-- Nav links -->
         <div class="hidden md:flex gap-6 items-center">
-            <a href="#" class="hover:text-[#b91c1c]">Home</a>
+            <a href="{{ url('/') }}"class="hover:text-[#b91c1c]">Home</a>
             <a href="#" class="hover:text-[#b91c1c]">Blogs</a>
             <a href="#" class="hover:text-[#b91c1c]">Need Blood</a>
             <a href="#" class="hover:text-[#b91c1c]">Donate Blood</a>
@@ -56,7 +56,7 @@
         <!-- Buttons -->
         <div class="flex gap-3">
             <a href="{{ route('login') }}" class="px-4 py-2 text-sm font-medium text-white bg-[#b91c1c] rounded hover:bg-[#991b1b]">Login</a>
-            <a href="{{ route('register') }}" class="px-4 py-2 text-sm font-medium border border-[#b91c1c] text-[#b91c1c] rounded hover:bg-[#b91c1c] hover:text-white">Sign-up</a>
+            <a href="{{ route('signup.form') }}" class="px-4 py-2 text-sm font-medium border border-[#b91c1c] text-[#b91c1c] rounded hover:bg-[#b91c1c] hover:text-white">Sign-up</a>
         </div>
     </nav>
 
@@ -130,7 +130,7 @@
 
         <div class="text-sm text-center mt-2 text-gray-600">
             New to PulsePoint? 
-            <a href="{{ route('register') }}" class="text-[#b91c1c] font-semibold hover:underline">Sign up</a>
+           <a href="{{ route('signup.form') }}" class="text-[#b91c1c] font-semibold hover:underline">Sign up</a>
         </div>
     </div>
 </div>

@@ -249,7 +249,7 @@
                 <a href="#" class="text-gray-700 hover:text-[#b91c1c] transition-colors hover-tooltip" data-tooltip="About Us">
                     <i class="fas fa-info-circle mr-1"></i> About
                 </a>
-                <a href="#" class="text-gray-700 hover:text-[#b91c1c] transition-colors hover-tooltip" data-tooltip="Find Donation Centers">
+                <a href="{{ route('hospitals.centers') }}" class="text-gray-700 hover:text-[#b91c1c] transition-colors hover-tooltip" data-tooltip="Find Donation Centers">
                     <i class="fas fa-map-marker-alt mr-1"></i> Locations
                 </a>
                 <a href="#" class="text-gray-700 hover:text-[#b91c1c] transition-colors hover-tooltip" data-tooltip="Blog & Articles">
@@ -265,7 +265,7 @@
                 <a href="/login" class="px-4 py-2 text-sm font-medium text-white bg-[#b91c1c] rounded-full hover:bg-[#991b1b] transition-colors hover-tooltip" data-tooltip="Login to Your Account">
                     <i class="fas fa-sign-in-alt mr-1"></i> Login
                 </a>
-                <a href="/register" class="px-4 py-2 text-sm font-medium border border-[#b91c1c] text-[#b91c1c] rounded-full hover:bg-[#b91c1c] hover:text-white transition-colors hover-tooltip" data-tooltip="Create an Account">
+                <a href="{{ route('signup.form') }}" class="px-4 py-2 text-sm font-medium border border-[#b91c1c] text-[#b91c1c] rounded-full hover:bg-[#b91c1c] hover:text-white transition-colors hover-tooltip" data-tooltip="Create an Account">
                     <i class="fas fa-user-plus mr-1"></i> Sign Up
                 </a>
             </div>
@@ -290,10 +290,10 @@
                     Join our community of blood donors and make a difference today. Every donation can save up to three lives.
                 </p>
                 <div class="flex flex-col sm:flex-row gap-4 justify-center md:justify-start">
-                    <a href="/register" class="px-6 py-3 bg-white text-[#b91c1c] rounded-full font-semibold hover:bg-[#FFD5D5] transition-colors flex items-center justify-center">
+                    <a href="{{ route('signup.form') }}" class="px-6 py-3 bg-white text-[#b91c1c] rounded-full font-semibold hover:bg-[#FFD5D5] transition-colors flex items-center justify-center">
                         <i class="fas fa-tint mr-2"></i> Become a Donor
                     </a>
-                    <a href="#" class="px-6 py-3 border-2 border-white text-white rounded-full font-semibold hover:bg-white hover:text-[#b91c1c] transition-colors flex items-center justify-center">
+                    <a href="{{ route('hospitals.centers') }}" class="px-6 py-3 border-2 border-white text-white rounded-full font-semibold hover:bg-white hover:text-[#b91c1c] transition-colors flex items-center justify-center">
                         <i class="fas fa-search mr-2"></i> Find a Center
                     </a>
                 </div>
@@ -396,7 +396,7 @@
         <div class="container mx-auto px-4 text-center">
             <h2 class="text-3xl font-bold mb-4">Ready to Make a Difference?</h2>
             <p class="text-xl mb-8 max-w-2xl mx-auto">Join thousands of donors who are saving lives every day. Your donation matters.</p>
-            <a href="/register" class="inline-block px-8 py-4 bg-white text-[#b91c1c] rounded-full font-semibold hover:bg-[#FFD5D5] transition-colors">
+            <a href="{{ route('signup.form') }}" class="inline-block px-8 py-4 bg-white text-[#b91c1c] rounded-full font-semibold hover:bg-[#FFD5D5] transition-colors">
                 <i class="fas fa-tint mr-2"></i> Register as a Donor
             </a>
         </div>
