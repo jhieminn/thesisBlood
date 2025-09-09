@@ -8,6 +8,8 @@ use App\Http\Controllers\DonorController;
 use App\Http\Controllers\HospitalInventoryController;
 use App\Http\Controllers\AccountController;
 use App\Http\Controllers\RegisterController;
+use App\Http\Controllers\ChatbotController;
+
 
 // Homepage
 Route::get('/', function () {
@@ -40,9 +42,16 @@ Route::middleware(['auth'])->group(function () {
     Route::post('/account/password', [AccountController::class, 'updatePassword'])->name('account.password');
 });
 
+// Optional route to view the chat page
+Route::get('/chat', function () {
+    return view('chat');
+});
+
 // Donor Routes
 Route::get('/donors', [DonorController::class, 'index'])->name('donors.index');
 
 // Hospitals
 Route::get('/hospitals', [HospitalInventoryController::class, 'index'])->name('hospitals.index');
 Route::get('/find-center', [HospitalInventoryController::class, 'centers'])->name('hospitals.centers');
+
+Route::post('/chatbot/ask', [ChatbotController::class, 'ask'])->name('chatbot.ask');

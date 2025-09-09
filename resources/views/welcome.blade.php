@@ -558,5 +558,10 @@
             }
         }, 10000);
     </script>
+
+
+   
+    </div>
+    @include('partials.chat')
 </body>
 </html>
