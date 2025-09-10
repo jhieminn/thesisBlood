@@ -9,7 +9,7 @@ use App\Http\Controllers\HospitalInventoryController;
 use App\Http\Controllers\AccountController;
 use App\Http\Controllers\RegisterController;
 use App\Http\Controllers\ChatbotController;
-
+use SimpleSoftwareIO\QrCode\Facades\QrCode;
 
 // Homepage
 Route::get('/', function () {
@@ -55,3 +55,8 @@ Route::get('/hospitals', [HospitalInventoryController::class, 'index'])->name('h
 Route::get('/find-center', [HospitalInventoryController::class, 'centers'])->name('hospitals.centers');
 
 Route::post('/chatbot/ask', [ChatbotController::class, 'ask'])->name('chatbot.ask');
+
+
+Route::post('/scan-blood', [App\Http\Controllers\BloodInventoryController::class, 'scan'])->name('scan.blood');
+
+
